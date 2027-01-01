@@ -170,7 +170,7 @@ local springScheduler = scheduler("Spring", function<T>(state: SpringState<T>, d
 			local target = goalComponents[key]
 			local offset = p0 - target
 
-			local co2 = (v0 - offset * r1) / (2 * f * c)
+			local co2 = (offset * r1 - v0) / (2 * f * c)
 			local co1 = ec1 * (offset - co2)
 
 			local p1 = co1 + co2 * ec2 + target
