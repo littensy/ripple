@@ -175,4 +175,16 @@ test("should update velocity intermediate", function()
 	assert(spring:getVelocity() == 10, "velocity intermediate not updated")
 end)
 
+test("should keep the current velocity at the start of a step", function()
+	for _, dampingRatio in { 0.5, 1, 2 } do
+		local spring = createSpring(0, { dampingRatio = dampingRatio, frequency = 1, velocity = 5 })
+
+		spring:setGoal(1)
+		spring:step(0)
+
+		assert(math.abs(spring:getPosition()) < 1e-6, `position jumped with damping ratio {dampingRatio}`)
+		assert(math.abs(spring:getVelocity() - 5) < 1e-6, `velocity jumped with damping ratio {dampingRatio}`)
+	end
+end)
+
 return {}
